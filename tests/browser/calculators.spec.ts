@@ -35,7 +35,7 @@ test('modos, decimal brasileiro e geometria impossível', async({page})=>{
 });
 test('catálogo filtra por categoria e busca sem acentos', async({page})=>{
   await page.goto('/ferramentas');
-  await expect(page.getByRole('status')).toHaveText('7 ferramentas disponíveis');
+  await expect(page.getByRole('status')).toHaveText('9 ferramentas disponíveis');
   await page.getByRole('button',{name:'Transmissão',exact:true}).click();
   await expect(page.getByRole('status')).toHaveText('3 ferramentas disponíveis');
   await page.getByLabel('Buscar ferramenta').fill('potencia');

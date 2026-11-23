@@ -30,11 +30,11 @@ As páginas exibem fórmulas, unidades, hipóteses e links de referência. A apr
 - `lib/calculators/catalog.ts`: catálogo, campos, modos, fórmulas, descrições e referências.
 - `components/calculator.tsx`: formulário acessível, resultados imediatos, estado inválido e restauração do exemplo.
 - `components/tool-catalog.tsx`: busca sem distinção de acento e filtros por tema.
-- `app/ferramentas/[slug]/page.tsx`: páginas e metadados gerados para as cinco novas rotas.
+- `app/ferramentas/[slug]/page.tsx`: páginas e metadados gerados para as sete calculadoras parametrizadas.
 - `tests/calculators.test.ts`: referências, inversão de fórmulas, simetria, geometrias inválidas, não finitos e transbordamento.
 - `tests/browser/calculators.spec.ts`: exemplos, vazio/recuperação, modos, vírgula decimal, filtros e responsividade.
 
-Os dois utilitários existentes continuam disponíveis em suas rotas. O catálogo agora reúne sete ferramentas e alimenta o sitemap. A publicação continua dependendo de autorização.
+Os dois utilitários existentes continuam disponíveis em suas rotas. O catálogo agora reúne nove ferramentas e alimenta o sitemap. A publicação continua dependendo de autorização.
 
 ## Acesso e evolução comercial
 
@@ -47,3 +47,21 @@ Todas as ferramentas permanecem abertas, sem login, assinaturas ou cobrança. Ne
 - `npm run test:browser`: 26 testes aprovados em desktop e celular, incluindo regressão das ferramentas anteriores, perfil e linha do tempo. Capturas da nova calculadora de polias foram inspecionadas nos dois tamanhos.
 - O servidor temporário dos testes utiliza a porta 3100 (configurável via `PLAYWRIGHT_PORT`); o servidor existente na porta 3000 foi preservado.
 - Não houve cobrança, nova dependência, publicação ou modificação em serviços externos.
+
+
+## Termodinâmica e perda de carga — 22/11/2026
+
+Duas rotas independentes: `/ferramentas/termodinamica` e `/ferramentas/perda-de-carga`, incluídas no catálogo, busca, filtros e sitemap. Não exigem serviços externos ou novas dependências.
+
+- `lib/calculators/thermal-fluid.ts`: modelos matemáticos puros.
+- `lib/calculators/thermal-fluid-catalog.ts`: campos, exemplos, fórmulas, hipóteses e fontes.
+- `tests/thermal-fluid.test.ts`: referências numéricas, conservação de energia, equação de estado, limite politrópico n → 1, resíduo de Colebrook, Hagen–Poiseuille, transição e vazão zero.
+- `tests/browser/thermal-fluid.spec.ts`: onze modos térmicos, dois hidráulicos, recuperação de erros, catálogo, contato e responsividade.
+
+Termodinâmica: quatro inversões da equação de gás ideal; calor sensível/potência média; processos de sistema fechado isotérmico, isobárico, isocórico, isentrópico e politrópico; rendimento/COP de Carnot. Temperaturas em °C são convertidas a K, pressões são absolutas. R e cp são específicos por massa. cp > R garante cv positivo. O limite n = 1 usa logaritmo; `expm1` evita cancelamento próximo desse limite. Não há tabelas de vapor/refrigerantes, mudança de fase nem modelos de gás real.
+
+Perda de carga: tubo circular cheio, incompressível e newtoniano. Darcy–Weisbach e soma K, entrada por vazão ou velocidade. Usa f = 64/Re abaixo de 2000, Colebrook resolvida por bisseção a partir de 4000 e interpolação linear entre os limites na transição, acompanhada de aviso. Esta interpolação é uma escolha explícita de estimativa, não reprodução do algoritmo do EPANET. Sem escoamento, f é exibido como zero por convenção. Rugosidade relativa limitada a 0,05. Elevação é separada da perda por atrito; potência supõe pressões e velocidades iguais nos extremos e rendimento global informado. Não seleciona bomba nem resolve redes, cavitação ou transitórios.
+
+Referências: [OpenStax — processos](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes), [NASA — relações isentrópicas](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/isentrophic-compression/), [OpenStax — Carnot](https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle), [EPA — EPANET](https://www.epa.gov/water-research/epanet) e [EPA — hidráulica SWMM](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100S9AS.TXT).
+
+Validação desta atualização: `npm test` passou nos oito arquivos; build e TypeScript passaram. Os 14 cenários de regressão das calculadoras anteriores e seis cenários das novas ferramentas passaram em desktop/celular. Os seletores dos novos testes foram delimitados ao painel de resultados para não confundir o anunciador de navegação do Next com erros de cálculo. Capturas de termodinâmica em desktop e perda de carga em celular foram inspecionadas. O alerta de segurança do build foi tratado na preparação da publicação em 23/11/2026: Next.js atualizado para 16.4.6 e Nodemailer para 10.6.1. A auditoria após a atualização não reportou vulnerabilidades.

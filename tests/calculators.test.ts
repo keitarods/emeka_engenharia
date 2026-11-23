@@ -75,6 +75,6 @@ test('extremos que transbordam não produzem resultado numérico enganoso', () =
   assert.throws(()=>cylinder({bore:Number.MAX_VALUE,rod:40,pressure:100,backPressure:0}));
   assert.throws(()=>milling('rpm',{diameter:10,feedPerTooth:Number.MAX_VALUE,teeth:4,length:100,rpm:Number.MAX_VALUE}));
 });
-test('catálogo tem sete rotas distintas e cinco novas calculadoras', () => {
-  assert.equal(toolCatalog.length,7); assert.equal(new Set(toolCatalog.map(item=>item.slug)).size,7); assert.equal(calculators.length,5);
+test('catálogo tem nove rotas distintas e sete calculadoras parametrizadas', () => {
+  assert.equal(toolCatalog.length,9); assert.equal(new Set(toolCatalog.map(item=>item.slug)).size,9); assert.equal(calculators.length,7);
 });

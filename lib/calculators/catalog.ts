@@ -1,6 +1,8 @@
+import { thermodynamics, pressureLoss } from './thermal-fluid';
+import { thermalFluidCalculators } from './thermal-fluid-catalog';
 import { belt, cylinder, gears, milling, shaft, type Inputs } from './engine';
 
-export type CalculatorSlug = 'potencia-torque' | 'polias-correias' | 'engrenagens' | 'cilindros' | 'fresamento';
+export type CalculatorSlug = 'potencia-torque' | 'polias-correias' | 'engrenagens' | 'cilindros' | 'fresamento' | 'termodinamica' | 'perda-de-carga';
 export type Field = { key: string; label: string; unit: string; initial: string; hint?: string };
 export type Calculator = {
   slug: CalculatorSlug; title: string; category: string; description: string;
@@ -14,6 +16,7 @@ const power: Field = { key: 'power', label: 'Potência mecânica', unit: 'kW', i
 const torque: Field = { key: 'torque', label: 'Torque no eixo', unit: 'N·m', initial: '35' };
 
 export const calculators: Calculator[] = [
+  ...thermalFluidCalculators,
   {
     slug: 'potencia-torque', title: 'Potência, torque e rotação', category: 'Transmissão',
     description: 'Calcule uma das três grandezas a partir das outras duas no mesmo eixo.',
@@ -99,6 +102,8 @@ export function fieldsFor(calculator: Calculator, mode: string) {
 }
 export function calculate(slug: CalculatorSlug, mode: string, input: Inputs) {
   switch (slug) {
+    case 'termodinamica': return thermodynamics(mode, input);
+    case 'perda-de-carga': return pressureLoss(mode, input);
     case 'potencia-torque': return shaft(mode, input);
     case 'polias-correias': return belt(input);
     case 'engrenagens': return gears(input);
