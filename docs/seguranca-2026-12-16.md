@@ -32,9 +32,12 @@ As mídias fornecidas permanecem arquivos locais e os três vídeos originais ma
 - `npm run check:security`: nenhum achado nos arquivos locais e nos 98 blobs históricos anteriores à nova versão.
 - `npm run build`, `npm run typecheck` e `npm run check:build`: aprovados; nenhum achado no bundle público.
 - `npm run test:browser`: 91/91 cenários aprovados em uma execução completa, sem retries, em 3,7 minutos; 37 desktop, 17 tablet e 37 celular. Capturas desktop e celular também inspecionadas visualmente.
+- Após sincronizar a preservação de estado no teste: 24/24 execuções dirigidas aprovadas com dois workers, repetindo os quatro projetos nas três larguras; TypeScript novamente aprovado.
 - Índice Git: 154 arquivos preparados e inspecionados, sem achados de confidencialidade. As três legendas VTT fornecidas conservam a linha vazia final e a identidade binária; ela é válida no formato WebVTT.
 
 O Playwright cobre 390, 768 e 1440 px, usando serviços desativados. Testa controles existentes, APIs, ausência de arquivos privados por HTTP, cabeçalhos, sandbox em acesso direto, calculadoras, integração da bieleta, CSV, mídias, teclado e ausência de carregamento antecipado. Orçamentos automáticos: capa até 100 KiB, vídeo até 8 MiB, HTML da ferramenta até 250 KiB e interface JavaScript até 60 KiB.
+
+O teste de preservação de estado avança o modelo antes da troca, confirma a seleção da aba e a pausa do iframe e compara o estado completo, incluindo parâmetros e ângulos. A saída do iframe usa foco e Enter para evitar uma disputa de coordenadas do Chromium observada no CI; as demais transições também cobrem cliques. Não foram adicionados retries para ocultar falhas.
 
 ## Limites e operação
 
