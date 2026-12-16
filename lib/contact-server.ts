@@ -1,9 +1,10 @@
 import 'server-only';
+import { contactOrigin } from './security/contact-request';
 import { createHmac } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import nodemailer from 'nodemailer';
 import type { ContactDependencies } from './contact';
-export function contactConfigured() { return ['SITE_URL','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','BREVO_SMTP_USER','BREVO_SMTP_PASSWORD','CONTACT_FROM','CONTACT_TO','CONTACT_HASH_SECRET'].every(k => Boolean(process.env[k])) && (process.env.CONTACT_HASH_SECRET?.length ?? 0) >= 32; }
+export function contactConfigured() { return Boolean(contactOrigin(process.env.SITE_URL)) && ['SITE_URL','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','BREVO_SMTP_USER','BREVO_SMTP_PASSWORD','CONTACT_FROM','CONTACT_TO','CONTACT_HASH_SECRET'].every(k => Boolean(process.env[k])) && (process.env.CONTACT_HASH_SECRET?.length ?? 0) >= 32; }
 export function contactDependencies(): ContactDependencies {
   return {
     configured: contactConfigured(),

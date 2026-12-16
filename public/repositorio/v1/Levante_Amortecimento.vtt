@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+A barra parte do equilíbrio sob uma carga de 200 kg.
+Dois cilindros em corte; óleo separado do gás nos acumuladores.
+
+00:00:03.000 --> 00:00:12.000
+Subir: SV2 alimenta A e permite o retorno de B.
+FR1 limita a prioridade; o excedente da bomba retorna pelo bypass.
+
+00:00:12.000 --> 00:00:16.000
+Sustentar: os contrabalanços retêm a carga.
+SV1 descarrega a fonte; posição de válvula não significa fluxo.
+
+00:00:16.000 --> 00:00:22.000
+O pulso de carga comprime o gás e altera o volume de óleo.
+Acumulador armazena energia; restrição de vazão dissipa energia.
+
+00:00:22.000 --> 00:00:29.000
+Descer: SV2 inverte alimentação e retorno.
+As setas acompanham a vazão calculada nos mesmos estados do mecanismo.
+
+00:00:29.000 --> 00:00:32.000
+Sustentar e conferir os limites do modelo.
+Estudo didático de pré-dimensionamento, sem validação de campo.

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+As molas aplicam o freio quando a linha está descarregada.
+Os discos do eixo se alternam com discos ligados ao suporte fixo. A pressão libera o conjunto.
+
+00:00:04.000 --> 00:00:07.000
+A bomba está desligada e a descarga SV1 permanece aberta.
+O manômetro indica a pressão da linha comum. As quatro câmaras estão sem pressão de liberação.
+
+00:00:07.000 --> 00:00:10.500
+SV1 fecha e a bomba envia óleo pela válvula de retenção.
+A partir de 8 bar, o pistão começa a vencer as molas. A liberação completa ocorre a 16 bar neste exemplo.
+
+00:00:10.500 --> 00:00:14.000
+O óleo desloca o pistão e alivia a força sobre os discos.
+A faixa verde em cada indicador acompanha a fração de liberação calculada para o ramal.
+
+00:00:14.000 --> 00:00:16.000
+A bomba desliga no corte de 22 bar. Os quatro freios estão livres.
+A retenção impede o retorno pela bomba. A descarga permanece fechada e o alívio ainda não atua.
+
+00:00:16.000 --> 00:00:21.000
+No ensaio virtual, a bomba continua acionada e o alívio abre a 25 bar.
+O trajeto amarelo mostra a vazão desviada ao tanque por RV3. O alívio não comanda a liberação.
+
+00:00:21.000 --> 00:00:24.000
+A bomba desliga e cessa o fluxo de alívio.
+No modelo ideal, o óleo permanece retido até a abertura da descarga. A pressão continua indicada em PT1.
+
+00:00:24.000 --> 00:00:29.500
+SV1 abre e o óleo das câmaras retorna ao tanque.
+A pressão cai. Abaixo de 16 bar, as molas começam a recomprimir o pacote de discos.
+
+00:00:29.500 --> 00:00:34.000
+As molas aplicam novamente os quatro freios.
+Valores ilustrativos do simulador. A pressão no coletor, sozinha, não confirma o estado de cada roda.
+

@@ -12,6 +12,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
+Para as verificações de confidencialidade, instale também `pdftotext` (pacote `poppler-utils` no Ubuntu/Debian). O scanner falha se não conseguir inspecionar um PDF público.
+
 Abra http://localhost:3000. Nenhum serviço externo é necessário para utilizar o conversor e a calculadora. Sem Supabase configurado, o perfil e a trajetória usam o conteúdo local conferido em `lib/editorial.ts`; projetos e artigos permanecem vazios. Com Supabase configurado, somente seus registros publicados são usados. O seed opcional `supabase/seed.sql` importa o perfil e os eventos sem sobrescrever registros existentes. Sem os serviços de contato, o formulário informa indisponibilidade e permanece desabilitado.
 
 ```bash
@@ -24,6 +26,12 @@ npm run start
 Execute build e typecheck sequencialmente: o build recria os tipos em `.next`. `npm test` executa matemática, contato e as migrations/políticas em PostgreSQL WASM (PGlite), sem rede nem bancos externos.
 
 Para testar a interface, execute `npm run build` e depois `npm run test:browser`. O servidor de testes usa a porta 3100 para preservar a porta 3000; use `PLAYWRIGHT_PORT` se precisar de outra porta. O Playwright inicia e encerra o servidor de produção. A configuração usa Chrome local se disponível; em outros ambientes, instale Chromium com `npx playwright install chromium` ou defina `PLAYWRIGHT_CHROME_PATH`.
+
+## Repositório de Engenharia
+
+A navegação **Repositório** abre `/repositorio`, com quatro estudos públicos: suspensão pneumática, freios hidráulicos, transmissão planetária e levante/amortecimento da barra. Cada projeto reúne explicação, fórmulas, metodologia, ferramenta e vídeo. Capas carregam na listagem; simuladores e vídeos são carregados sob demanda.
+
+A implementação e a prévia são locais, sem publicação em produção. Consulte [rotas, execução, validação e limitações](docs/repositorio-engenharia.md), [manifesto das mídias](docs/repositorio-midias.json) e [capturas em três larguras](docs/repositorio-capturas/).
 
 ## Pronto nesta etapa
 
@@ -75,7 +83,7 @@ Após escolher domínio e hospedagem: configurar as variáveis no servidor, apli
 
 ## Verificações e limites
 
-Os testes de banco executam a migration de verdade com roles anônima, autenticada e service_role e uma função `auth.uid()` equivalente baseada no JWT de teste. Não substituem uma validação final no projeto Supabase real, com PostgREST, Auth e credenciais próprias. Os testes de SMTP usam dependências controladas; entrega real depende de configuração. Os testes de navegador cobrem desktop e celular; não constituem auditoria completa de acessibilidade.
+Os testes de banco executam a migration de verdade com roles anônima, autenticada e service_role e uma função `auth.uid()` equivalente baseada no JWT de teste. Não substituem uma validação final no projeto Supabase real, com PostgREST, Auth e credenciais próprias. Os testes de SMTP usam dependências controladas; entrega real depende de configuração. Os testes de navegador cobrem desktop e celular, com cobertura adicional de repositório e segurança em tablet; não constituem auditoria completa de acessibilidade. O servidor do Playwright desativa explicitamente Supabase e SMTP para não enviar mensagens nem consultar bancos reais durante os testes.
 
 A próxima etapa é revisar a apresentação e os eventos incorporados, acrescentar demais links sociais e projetos autorizados. Depois, validar conteúdo, configurar os serviços isolados e decidir hospedagem. O painel administrativo fica após a primeira versão pública conforme o briefing.
 
@@ -140,3 +148,21 @@ Arquivos SQL, seeds, dumps e bancos locais não são versionados. Os caminhos em
 Use `.env.example` apenas como modelo. Valores reais ficam em `.env.local` ou no gerenciador de segredos da hospedagem. Não envie diretórios de credenciais, arquivos de chave, registros de execução ou backups. Tudo que estiver em `public/` poderá ser acessado por visitantes. O PDF público do perfil teve seu contato pessoal removido; a cópia original é mantida somente no armazenamento local privado.
 
 Antes de cada envio, prepare o commit com `git add` e execute `npm run check:publication`. Essa verificação examina o índice Git e bloqueia SQLs, arquivos privados e padrões comuns de credenciais; não substitui revisão manual de imagens, vídeos, PDFs e conteúdo.
+
+### Validação contínua — 16/12/2026
+
+```bash
+# Verificação completa: confidencialidade, dependências, testes, build e navegador
+npm run verify
+
+# Verificações individuais
+npm run check:security    # arquivos locais, public/ inclusive ignorados e histórico Git
+npm run check:publication # conteúdo exato preparado no índice para o próximo commit
+npm run check:build       # arquivos locais e bundle público após o build
+```
+
+O workflow `.github/workflows/quality.yml` repete a validação em pushes e pull requests, usando `npm ci --ignore-scripts`, versões do lockfile, ações fixadas por SHA e permissão somente de leitura. O build é executado uma vez e reutilizado nos testes. Há testes de limite/tempo de leitura HTTP, origem, URLs, CSP, isolamento dos simuladores, scanner de segredos, carregamento sob demanda e limites de tamanho das mídias, além da matemática e regressão existentes. O Dependabot verifica dependências e ações semanalmente.
+
+Esse workflow valida a versão; não publica o site. Uma futura automação de deploy deve depender do sucesso do job **Validar versão**. A proteção de branches e a infraestrutura de produção não foram alteradas. Consulte o [relatório de segurança e limites da revisão](docs/seguranca-2026-12-16.md).
+
+Validação local desta revisão: 68 testes unitários/de integração e 91 cenários de navegador aprovados, além de build, TypeScript e inspeção do bundle. Auditoria npm sem vulnerabilidades conhecidas após atualizar `semver` para 7.8.6.

@@ -1,0 +1,56 @@
+name: Qualidade e segurança
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validar versão
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_PORT: '3101'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Preparar inspeção do PDF público
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Instalar versões fixadas sem scripts de terceiros
+        run: npm ci --ignore-scripts
+      - name: Verificar confidencialidade, inclusive histórico
+        run: npm run check:security
+      - name: Auditar dependências
+        run: npm audit --audit-level=low
+      - name: Testes unitários e de contratos
+        run: npm test
+      - name: Compilar uma única vez
+        run: npm run build
+      - name: Verificar tipos e bundle público
+        run: npm run typecheck && npm run check:build
+      - name: Preparar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Regressão, segurança HTTP e responsividade
+        run: npm run test:browser
+      - name: Guardar diagnóstico de falhas
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: browser-failures
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

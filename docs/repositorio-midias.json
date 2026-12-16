@@ -1,0 +1,26 @@
+[
+  {
+    "file": "Freio_Multidisco_3D.mp4",
+    "bytes": 2344848,
+    "sha256": "35825093983e8d5afc3e6d14ede3be3a3ca1eb9faa083ce0a4908501c0120166",
+    "fastStart": true
+  },
+  {
+    "file": "Levante_Amortecimento.mp4",
+    "bytes": 1839342,
+    "sha256": "74aa803b2465c4f03d16590850245c7adbb951e98dfbfab6000cd076bcb5d03c",
+    "fastStart": true
+  },
+  {
+    "file": "Planetaria_3D.mp4",
+    "bytes": 5192742,
+    "sha256": "03a74da7e363de68b2c51a4aa95b7bd7daf48391abc380e91e331960bea040d8",
+    "fastStart": true
+  },
+  {
+    "file": "Suspensao_Pneumatica_3D.mp4",
+    "bytes": 2318954,
+    "sha256": "898940f04282672a9c584d65f6a8a9b668a3484d754334473dc15732f9c8b020",
+    "fastStart": true
+  }
+]

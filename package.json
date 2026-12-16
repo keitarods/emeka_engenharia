@@ -12,7 +12,10 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
-    "check:publication": "node scripts/check-publication.mjs"
+    "check:publication": "node scripts/check-publication.mjs --staged",
+    "check:security": "node scripts/check-publication.mjs --history",
+    "check:build": "node scripts/check-publication.mjs --build",
+    "verify": "npm run check:security && npm audit --audit-level=low && npm test && npm run build && npm run typecheck && npm run check:build && npm run test:browser"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",

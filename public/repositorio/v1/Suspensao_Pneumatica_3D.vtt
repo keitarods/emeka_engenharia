@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+O compressor abastece o reservatório de ar.
+O pressostato comanda a recarga entre 7 e 10 bar. A retenção impede o retorno de ar pelo compressor.
+
+00:00:06.000 --> 00:00:09.000
+A carga adicional comprime a bolsa e reduz a altura do chassi.
+Com 20% a mais de carga, a alavanca sobe. A válvula aguarda 1,2 s antes de admitir ar.
+
+00:00:09.000 --> 00:00:14.000
+A niveladora abre a passagem do tanque para a bolsa.
+O ar entra por P e segue para A. A bolsa se expande e eleva o chassi enquanto a alavanca se aproxima do neutro.
+
+00:00:14.000 --> 00:00:18.000
+A bolsa sustenta mais carga com maior pressão.
+A vazão diminui ao se aproximar de 228 mm. A faixa neutra da alavanca é de ±1°.
+
+00:00:18.000 --> 00:00:20.000
+A remoção da carga permite que a bolsa se expanda.
+O chassi sobe e a alavanca se desloca no sentido oposto. Após o atraso, a niveladora abre o escape.
+
+00:00:20.000 --> 00:00:26.000
+O ar sai da bolsa pela passagem A → R.
+O fluxo em amarelo indica descarga. A bolsa perde volume e a altura volta à faixa de trabalho.
+
+00:00:26.000 --> 00:00:31.500
+As rodas esquerdas passam por uma elevação de 90 mm.
+Observe a altura de B1 quando a roda dianteira encontra o obstáculo. A válvula responde à distância entre eixo e chassi.
+
+00:00:31.500 --> 00:00:36.000
+A roda traseira alcança o mesmo obstáculo.
+O modelo quase estático redistribui os esforços entre as diagonais. A leitura continua mostrando a bolsa dianteira B1.
+
+00:00:36.000 --> 00:00:40.000
+A bolsa retorna à faixa neutra e a vazão cessa.
+A niveladora mantém a altura local de trabalho. A simulação não calcula impactos nem o limite de tombamento.
+
