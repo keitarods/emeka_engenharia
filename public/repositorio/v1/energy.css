@@ -1,0 +1,5 @@
+#energy{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;gap:10px 18px;padding:15px 18px;margin:12px 0;background:#063953;color:white;border-left:4px solid #ed7636;border-radius:7px;font:600 15px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#energy span,#energy small{font-size:13px;font-weight:400;color:#d6e7ef}
+#energy small{grid-column:1/-1}
+#energy b{display:block;font-size:19px;color:#76f0d6;overflow-wrap:anywhere}
+@media(max-width:740px){#energy{grid-template-columns:1fr 1fr;padding:12px;gap:9px}#energy b{font-size:16px}}

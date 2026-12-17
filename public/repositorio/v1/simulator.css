@@ -2,3 +2,20 @@
 #scene [data-part]{cursor:pointer}#scene [data-part].selected>rect{stroke:#ffe17c;stroke-width:3}#scene text{paint-order:stroke;stroke:#102b3b;stroke-width:.6;stroke-linejoin:round}
 .view-switch{display:flex}#scene[data-view=mechanism] svg,#scene[data-view=circuit] svg{min-width:0}#scene.zoomed svg{width:160%;max-width:none}#scene.zoomed{overflow:auto}
 @media(max-width:650px){body{display:flex;flex-direction:column}body>*{flex-shrink:0}body>h1{order:-4}body>p.muted:first-of-type{order:-3}.view-switch{order:-2}#scene{order:-1}}
+#guide-flow{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;background:#082231;padding:14px 16px;border-radius:8px 8px 0 0;font-size:14px}
+#guide-flow div{display:flex;flex-wrap:wrap;gap:8px 16px;color:#b9cdd7}
+#guide-flow span:first-child{color:#4de4c2}
+#guide-flow span:nth-child(2){color:#ffb755}
+#guide-flow p{margin:0;width:100%}
+#rates{font-variant-numeric:tabular-nums;white-space:pre-wrap}
+#play,[data-action=release],[data-action=extend]{background:#b94412;border-color:#ff935b;color:white}
+button,input,select{min-height:44px}
+@media(max-width:650px){
+ #guide-flow{order:-1;font-size:13px;padding:10px}
+ .toolbar{gap:6px;margin:8px 0}
+ .toolbar button{flex:1 1 auto;font-size:14px;padding:8px}
+ .toolbar label{flex-wrap:wrap}
+ .reading{padding:10px}.reading b{font-size:17px}
+ #scene[data-view=circuit].zoomed svg{min-width:620px}
+ #scene[data-view=both] svg{min-width:960px}
+}

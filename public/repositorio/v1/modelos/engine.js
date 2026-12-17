@@ -129,6 +129,7 @@ impulse(){if(this.fault)return false;this.pulseStart=this.t;this.pulseUntil=this
 external(){if(this.t>=this.pulseStart&&this.t<this.pulseUntil)return this.p.impulse*this.p.ratio*Math.sin(Math.PI*(this.t-this.pulseStart)/this.p.impulseDuration);return 0;}
 step(dt){if(this.fault||!Number.isFinite(dt)||dt<=0)return;const n=Math.max(1,Math.ceil(dt/.001)),h=dt/n;for(let i=0;i<n;i++){if(this.fault)break;
 const q=this.network();
+this.onPower?.(q.pP,q.qPump,h);
 const Fhyd=(this.A*this.pA-this.B*this.pB)*1e5,Fext=this.external();this.v+=(Fhyd-this.F-Fext-this.p.damping*this.v)/this.massEq*h;
 const beforeX=this.x,next=this.x+this.v*h;if(next<0||next>this.stroke){if(Math.abs(this.v)>.01)this.endHits++;this.x=clamp(next,0,this.stroke);this.v=0;}else this.x=next;
 this.WA+=q.qA/60*h;this.WB+=q.qB/60*h;this.pA=this.pressure('A',this.WA,this.x);this.pB=this.pressure('B',this.WB,this.x);

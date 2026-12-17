@@ -34,6 +34,7 @@ export function securityHeaders(development = false, storageBase?: string) {
       { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'Content-Security-Policy', value: applicationCsp(development, storageBase) },
     ] },
+    { source: '/repositorio/v1/:tool.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/repositorio/v1/:path*', headers: [
       { key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' },
       { key: 'Content-Security-Policy', value: simulatorCsp() },

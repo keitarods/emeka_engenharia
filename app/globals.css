@@ -153,3 +153,50 @@
 /* Repositório: conteúdo editorial e recursos carregados por intenção. */
 .repository{max-width:1400px}.repository h1{font-size:clamp(2.6rem,5.2vw,5rem);max-width:1000px}.repo-intro{display:flex;flex-wrap:wrap;gap:18px 35px;border-block:1px solid var(--line);padding:20px 0;margin:36px 0;font:12px monospace}.repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.repo-card{background:white;border:1px solid var(--line);overflow:hidden}.repo-card img,.repo-overview img{display:block;width:100%;height:auto}.repo-card>div{padding:28px}.repo-card h2{font-size:28px;line-height:1.2}.repo-card .eyebrow{color:var(--accent)}.repo-card p{color:var(--muted);font-size:15px}.repo-card .repo-question{color:var(--ink);font-weight:600}.repo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:22px 0}.repo-disclaimer{font-size:12px;color:var(--muted);margin:22px 0}.repo-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:4px;margin:32px 0}.repo-tabs button{border:0;background:transparent;padding:15px 20px;font-size:15px;border-bottom:3px solid transparent}.repo-tabs [aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}.repo-project section{padding-top:15px}.repo-project section[hidden]{display:none}.repo-project h2{font-size:32px}.repo-project h3{font-size:22px;margin-top:30px;letter-spacing:-.02em}.repo-overview{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}.repo-overview figure{margin:0}.repo-overview figcaption{font-size:12px;color:var(--muted);padding:10px 0}.repo-project li{margin-bottom:12px}.repo-table{overflow:auto;margin:30px 0}.repo-table table{width:100%;border-collapse:collapse;font-size:14px;min-width:700px}.repo-table td,.repo-table th{padding:14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.repo-table caption{text-align:left;padding-bottom:15px;font-weight:600}.repo-table th{background:#edf0e9}.repo-equations{list-style:none;padding:0}.repo-equations li{font-family:monospace;background:#e9ede5;border-left:3px solid var(--accent);padding:18px;overflow-wrap:anywhere}.repo-method{padding-left:24px;max-width:900px}.repo-frame{width:100%;height:85vh;min-height:650px;border:1px solid var(--line);background:#102b3b}.repo-frame:fullscreen{height:100vh;border:0}.repo-project video{display:block;width:100%;height:auto;background:#102b3b}.repo-presentation{position:fixed;inset:0;background:var(--paper);z-index:100;padding:clamp(25px,7vw,100px);overflow:auto;display:flex;flex-direction:column;justify-content:center}.repo-presentation h2{font-size:clamp(2rem,5vw,4rem)}.repo-presentation>p{max-width:1000px;font-size:clamp(18px,2.2vw,28px)}.repo-presentation .secondary{color:var(--ink);border-color:#99a49b}.repo-transcript{padding-top:20px}.repository .note{margin-top:0}.repository .lead{max-width:800px}@media(max-width:800px){.repo-grid,.repo-overview{grid-template-columns:1fr}.repo-card>div{padding:22px}.repo-tabs button{padding:12px 9px;font-size:13px}.repo-frame{min-height:760px}.repository h1{overflow-wrap:anywhere}.repo-presentation{justify-content:flex-start;padding-top:70px}}@media print{.site-header,footer,.repo-tabs,.repo-actions,.repo-disclaimer,.repo-presentation,#panel-ferramenta,#panel-video,.back-link,.repository button{display:none!important}.repo-project .repo-print[hidden]{display:block!important}.repository{padding:0;font-size:11pt}.repo-project h1{font-size:26pt}.repo-project h2{font-size:19pt}.repo-project h3{font-size:15pt}.repo-overview{display:block}.repo-overview figure{max-width:400px}.repo-table{overflow:visible}.repo-table table{min-width:0}.repo-table tr{break-inside:avoid}.repo-equations li{break-inside:avoid}body{background:white;color:black}}
 @layer base{@media print{.repo-project .repo-print[hidden]{display:block!important}}}
+
+/* Cores do símbolo Emeka e navegação dos estudos */
+:root{--ink:#102f42;--muted:#486072;--paper:#f6f9fb;--accent:#b5410d;--line:#cfdee7;--navy:#003e60}
+@media screen{
+.site-header{padding-block:18px;background:white;max-width:none;padding-inline:max(5%,calc((100% - 1256px)/2));border-top:4px solid var(--navy)}
+.site-header nav{font-weight:600;gap:clamp(14px,2.2vw,32px)}
+.site-header nav a{display:flex;align-items:center;min-height:44px}
+.site-header .nav-contact{background:var(--navy);color:white;border-radius:6px;gap:6px}
+.site-header .nav-contact:hover{background:var(--accent);color:white}
+body:has(.repository) nav a[href="/repositorio"]{box-shadow:inset 0 -3px #dd601d;color:var(--navy)}
+.repository{padding-top:clamp(28px,4vw,64px)}
+.repository h1{color:var(--navy);font-size:clamp(2.25rem,5.3vw,4.75rem);font-weight:600;text-wrap:balance;line-height:1.06;margin-bottom:18px}
+.repository .lead{max-width:69ch}
+.repo-intro{margin:24px 0;gap:10px 26px;padding:15px 0}
+.repo-card{border-radius:12px;box-shadow:0 6px 18px #003e6009;display:flex;flex-direction:column}
+.repo-card>div{display:flex;flex-direction:column;flex:1;padding:clamp(18px,2.3vw,32px)}
+.repo-card h2{color:var(--navy);font-weight:600;font-size:clamp(22px,2vw,29px);margin-bottom:12px}
+.repo-card .repo-actions{margin-top:auto;padding-top:18px}
+.repository .button,.repository .secondary,.repository .filters button{border-radius:6px;min-height:44px}
+.repository .filters button[aria-pressed=true],.repo-tabs button[aria-selected=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.repo-tabs{padding:5px;background:#e3edf3;border-radius:10px;border:0;margin:22px 0}
+.repo-tabs button{border:0;border-radius:6px;flex:1 1 auto;min-height:46px;padding:10px 13px}
+.repo-tabs button:hover:not([aria-selected=true]){background:white}
+.repo-frame{border-radius:12px}
+.repo-project .repo-disclaimer{margin:10px 0}
+.repo-link{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--navy);color:white;padding:22px max(6%,calc((100% - 1256px)/2));border-left:6px solid #e26a25}
+.repo-link strong{font-size:clamp(19px,2vw,26px)}
+.repo-link span{font-weight:600;color:#fff}
+.repo-link:hover span{text-decoration:underline}
+@media(max-width:950px){
+.site-header{flex-direction:column;gap:10px;padding-block:12px}
+.site-header nav{width:100%;justify-content:space-between}
+}
+@media(max-width:620px){
+.site-header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 5px;font-size:13px}
+.site-header nav a{justify-content:center;padding:4px 0}
+.repository .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.repository .filters button{padding:8px 3px}
+.repo-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.repo-tabs button{grid-column:span 2;padding:6px 0;font-size:clamp(11px,3.3vw,14px)}
+.repo-tabs button:nth-last-child(-n+2){grid-column:span 3}
+.repo-project .repo-actions{gap:8px}
+.repo-project .secondary{padding:10px;font-size:14px}
+.repo-project h2{font-size:26px}
+.repo-frame{width:100%;min-height:660px;height:88svh}
+}
+}

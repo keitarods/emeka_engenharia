@@ -15,12 +15,12 @@ input{accent-color:var(--teal)}input[type=range]{width:125px;cursor:pointer}inpu
 @media(prefers-reduced-motion:reduce){.flow{animation:none}button{transition:none}}
 #transport{position:sticky;top:4px;z-index:4;box-shadow:0 3px 10px #0b28380c}#scheme svg{touch-action:pan-x pan-y}#scheme g[data-tap]:hover{filter:brightness(1.26)}#wheelbar button{overflow-wrap:anywhere}#tab3 .surface>nav{position:sticky;top:0;padding:9px 0;z-index:2;background:#fff}#scene svg,#diagram svg{max-height:560px}#tab4 details,#tab4 .surface{line-height:1.68}#linkPanel{min-width:0}#linkcalc{display:block}
 @media(max-width:680px){#transport{position:static}#tab3 .surface>nav{position:static}#wheelbar button{min-height:50px}#tab0 .controls{padding:6px 9px}#summaryBar{margin:7px 0}#summaryBar>div{border:0}#modes button,#tours button{min-height:40px}#toolNav button{min-height:41px}#pages button{font-size:clamp(10px,3.05vw,13px)}#toolNav,#pages{padding:0}#params input{width:86px}#params details{padding:11px}#transport .inline{justify-content:flex-start;gap:5px}#transport .inline:last-child{justify-content:space-between}#left .visualHead{padding:10px}#linkPanel .cards div{padding:8px}}
-</style></head><body>
+</style><link rel="stylesheet" href="energy.css"><script src="energy.js"></script></head><body>
 <header><div class="wrap row"><div class=brand><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#50dfba" d="M8 4H34L30 11H4ZM4 15H27L23 22H0ZM8 26H34L30 33H4Z"/></svg>EMEKA <span>ENGENHARIA</span></div><span class=badge>LABORATÓRIO &nbsp; / &nbsp; V6</span></div></header>
 <main class=wrap>
 <div class="row title"><h1>Suspensão pneumática</h1><nav id=pages><button onclick="pageTo(0)">Simulação</button><button onclick="pageTo(1)">Medições</button><button onclick="pageTo(2)">Projeto</button><button onclick="pageTo(3)">Bieleta</button><button onclick="pageTo(4)">Guia</button></nav></div>
 <div id=transport class="row surface"><div class=inline><span id=stateTag>Em operação</span><b id=clock></b><select aria-label="Velocidade da simulação" id=speed><option value=.2>0,2×</option><option value=1 selected>1×</option><option value=4>4×</option><option value=10>10×</option></select><button id=pause onclick="paused=!paused;draw()">Pausar</button><button onclick="advance()">+0,1 s</button><button onclick="reset(false)">Reiniciar</button></div><div class=inline><label>Inspecionar <select id=quickPick onchange="choose(+this.value)"></select></label><button id=focusBtn onclick="full()">Tela cheia</button></div></div>
-<div id=summaryBar></div>
+<section id="energy" aria-label="Consumo elétrico estimado"></section><div id=summaryBar></div>
 <div id=globalError role=alert hidden></div>
 <div id=bench>
 <section id=tab0>
@@ -74,6 +74,7 @@ input{accent-color:var(--teal)}input[type=range]{width:125px;cursor:pointer}inpu
 const $=id=>document.getElementById(id),fmt=(v,n=1)=>Number.isFinite(v)?v.toFixed(n).replace('.',','):'—';
 let groups={'Pulverizador 3D':[['capacity','Produto a 100% (L)',1000],['rho','Densidade (kg/L)',1],['track','Bitola (mm)',2600],['baseLen','Entre-eixos (mm)',3400]],'Niveladora mecânica':[['L','Braço L (mm)',160],['rod','Bieleta A (mm)',200],['band','Zona neutra ± (°)',1],['delay','Atraso (s)',1.2],['angle','Limite de ensaio ± (°)',45]],'Carga e geometria':[['m','Massa com tanque cheio (kg)',4000],['u','Não suspensa (kg)',400],['n','Bolsas (2 a 8)',4],['f','Carga dianteira (%)',55],['r','Relação de movimento',1],['lo','Altura mínima (mm)',127],['mid','Trabalho (mm)',228],['s','Curso da bolsa (mm)',160]],'Bolsas e seleção':[['k','Fator de carga',1.3],['pd','Pressão de projeto (bar)',6],['d','Ø efetivo (mm), 0 auto',0],['v','Volume mínimo (L/bolsa)',2.5]],'Reserva de ar':[['on','Religar (bar)',7],['off','Corte (bar)',10],['dp','Diferencial (bar)',0.7],['cy','Subidas completas',1],['margin','Reserva (%)',20],['tank','Tanque (L), 0 auto',0]],'Vazão de ar livre':[['q','Compressor FAD (L/min)',150],['flow','Por ramal (L/min)',60],['loss','Fuga B1 (L/min)',20],['time','Reposição alvo (s)',45],['duty','Ciclo de trabalho (%)',50]]};
 $('params').innerHTML=Object.entries(groups).map(([g,a],i)=>'<details '+(true?'open':'')+'><summary>'+g+'</summary>'+a.map(([id,l,v])=>'<label>'+l+'<input type=number min=0 step=any name='+id+' value='+v+'></label>').join('')+'</details>').join('');
+let wattHours=0;
 let x,B,A,D,P,T,t,run,paused,mode,valid,spent;
 let currentPage=0,applied=null,dirty=false,toolIndex=0,ready=false;
 const sections=['tours','terrain','air','local'];
@@ -152,7 +153,7 @@ let air=0,first=0;
 for(let b of B){b.p=b.F*10/A;b.a=v*(empty?1:1+b.p);air+=(1+b.p)*A*s/1e6;first+=b.p*v;b.dir=0}
 let peak=Math.max(...B.map(b=>b.p)),floor=Math.max(on,peak+dp),minT=off>floor?air*cy*(1+margin/100)/(off-floor):Infinity;
 T=tank||(isFinite(minT)?Math.ceil(minT/5)*5:50);
-P=empty?0:off;t=spent=0;paused=false;run=empty;$('auto').checked=true;$('leak').checked=false;
+wattHours=0;P=empty?0:off;t=spent=0;paused=false;run=empty;$('auto').checked=true;$('leak').checked=false;
 $('target').min=lo;$('target').max=lo+s;$('target').step='any';
 $('cards').innerHTML=[['Ø efetivo adotado',fmt(D,1)+' mm'],['Pressão máxima estática',fmt(peak,2)+' bar'],['Tanque adotado',fmt(T)+' L'],['Curso do chassi',fmt(s/r)+' mm']].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
 $('notice').innerText=[peak*k>pd+1e-8?'Área insuficiente para o fator de carga.':'',!isFinite(minT)?'Sem pressão para completar a subida. Tanque automático provisório de 50 L se não especificado.':T<minT?'Tanque abaixo da autonomia com reserva.':'',on<peak+dp?'Pode haver pausa antes da recarga.':'',q<air*60/time?'Reposição mais lenta que a meta.':'',pd+dp>off?'A fonte não cobre a pressão de projeto com o diferencial.':''].filter(Boolean).join(' ')||'O cenário atende aos critérios estáticos e de reserva definidos. Verifique os limites reais dos componentes.';
@@ -172,7 +173,11 @@ let y=rod+(b.h-mid)/r,d=Math.hypot(L,y),c=(L*L+d*d-rod*rod)/(2*L*d);
 b.bad=Math.abs(c)>1+1e-9||y<=0;b.rad=Math.atan2(y,L)-Math.acos(Math.max(-1,Math.min(1,c)));b.deg=-b.rad*180/Math.PI;b.stop=b.bad||Math.abs(b.deg)>x.angle;
 }
 function step(dt){
-t+=dt;sequence();if(rolling&&B.length===4){dist+=dt*(+$("driveSpeed").value)/3.6;if(dist>=route()){dist=route();rolling=false}}balance();if(!$('auto').checked)run=false;else if(P<=x.on)run=true;if(run){P=Math.min(x.off,P+x.q*dt/60/T);if(P>=x.off)run=false}
+t+=dt;sequence();if(rolling&&B.length===4){dist+=dt*(+$("driveSpeed").value)/3.6;if(dist>=route()){dist=route();rolling=false}}balance();if(!$('auto').checked)run=false;else if(P<=x.on)run=true;if(run){
+const initial=P;
+P=Math.min(x.off,P+x.q*dt/60/T);
+wattHours+=Energy.air((initial+P)/2,x.q)*Math.max(0,P-initial)*60*T/x.q/3.6;
+if(P>=x.off)run=false}
 B.forEach((b,i)=>{
 let lost=b.leaking?Math.min(x.loss*dt/60,Math.max(0,b.a-x.v)):0;b.loss=lost*60/dt;b.a-=lost;
 state(b);
@@ -187,8 +192,10 @@ if(port>0&&$('feed').checked)z=Math.min(Math.max(0,delta),lim,Math.max(0,(P-b.ac
 if(port<0)z=-Math.min(lim,Math.max(0,fail?b.a-x.v:-delta));
 if(z>0){P-=z/T;spent+=z}
 b.a+=z;b.dir=Math.abs(z)>1e-9?Math.sign(z):0;b.port=port;b.q=z*60/dt;state(b)});
-if(t+1e-7>=nextSample){balance();B.forEach(state);history4.push([t,P,spent,...B.flatMap(b=>[b.actual,b.h,b.q,b.loss,b.port])]);if(history4.length>301)history4.shift();nextSample=t+.1}}
+if(t+1e-7>=nextSample){balance();B.forEach(state);history4.push([t,P,spent,...B.flatMap(b=>[b.actual,b.h,b.q,b.loss,b.port]),run?Energy.air(P,x.q):0,wattHours]);if(history4.length>301)history4.shift();nextSample=t+.1}}
 function draw(){
+if(valid)Energy.render('Compressor · estimativa',run?Energy.air(P,x.q):0,wattHours,t,'Compressão isotérmica · ar livre a 1 bar absoluto · rendimento global de 60%. A carga inicial do tanque fica fora do ensaio.');
+
 if(!valid)return;if($('bench').style)document.documentElement.style.setProperty("--shift",-(t%.65)+"s");balance();B.forEach(state);if(B.length===4&&currentPage===0)renderFarm();instruments();refreshUX();
 let i=+$('pick').value,b=B[i],g='#48e4be',o='#ffb354',gray='#69889b',white='#e4f1f6',metal='url(#steel)',rub='url(#rub)',s='',w=920;
 function start(h,key){s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 '+h+'" font-family="DejaVu Sans" text-anchor="middle" fill="'+white+'"><defs>'+[['steel','#536e81','#e2edf0','#486174'],['rub','#070e16','#455666','#070e16'],['tank','#0b5262','#31a0ae','#0c4152']].map(([id,a,b,c])=>'<linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".38" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>'}
@@ -440,7 +447,7 @@ else if(part==='fill'||part==='vent')action('override',part);
 else if(part==='leak')action('leaking',!b.leaking);
 else draw();
 $('tip').innerText='B'+(i+1)+' · '+({iso:'Bloqueio local comuta entre isolar e seguir o comando geral.',stuck:'Centro fechado. Clique novamente para desfazer a falha.',fill:'Admissão auxiliar solicitada. Verifique bloqueios e falhas.',vent:'Descida auxiliar solicitada até a altura mínima.',leak:'Fuga local alternada. A perda ocorre a jusante do bloqueio.',pick:'Ramal selecionado. As leituras e o corte funcional acompanham esta bolsa.'})[part]}
-function downloadCSV(){if(!valid)return;let a=['Tempo_s','Tanque_bar','Fornecido_L',...B.flatMap((b,i)=>['Pressao_bar','Altura_mm','Vazao_Lmin','Fuga_Lmin','Estado_1_0_menos1'].map(k=>'B'+(i+1)+'_'+k))];
+function downloadCSV(){if(!valid)return;let a=['Tempo_s','Tanque_bar','Fornecido_L',...B.flatMap((b,i)=>['Pressao_bar','Altura_mm','Vazao_Lmin','Fuga_Lmin','Estado_1_0_menos1'].map(k=>'B'+(i+1)+'_'+k)),'Potencia_kW','Energia_Wh'];
 let uri=URL.createObjectURL(new Blob(['\ufeff'+a.join(';')+'\r\n'+history4.map(row=>row.map(v=>fmt(v,4)).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),node=document.createElement('a');node.href=uri;node.download='Emeka_Ensaio_V6.csv';node.click();setTimeout(()=>URL.revokeObjectURL(uri),1000)}
 function instruments(){
 let idx=+$('pick').value,b=B[idx];
@@ -568,7 +575,7 @@ if(repositoryClock>=40){paused=true;repositoryGuided=false}draw();
 }
 window.addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data;if(d?.type==='emeka-active'){repositoryActive=!!d.active;if(!repositoryActive){paused=true;draw();const child=$('linkcalc');child.contentWindow?.postMessage({type:'emeka-active',active:false},'*')}}if(d?.type==='emeka-command'){repositoryActive=true;if(d.command==='guided')repositoryPreset();else{applied=null;for(const el of editFields())el.value=el.defaultValue;reset(false);paused=true;draw()}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;draw()}});
-window.EmekaSuspension={preset:repositoryPreset,advance:repositoryAdvance,get snapshot(){return {t,P,paused,guided:repositoryGuided,videoTime:repositoryClock,params:{...x},bags:B.map(b=>({...b}))}}};
+window.EmekaSuspension={preset:repositoryPreset,advance:repositoryAdvance,get snapshot(){return {t,P,wattHours,paused,guided:repositoryGuided,videoTime:repositoryClock,params:{...x},bags:B.map(b=>({...b}))}}};
 
 reset(false);initUX();paused=true;draw();setInterval(()=>{if(repositoryActive&&!document.hidden&&valid&&!paused&&currentPage<=1){if(repositoryGuided)repositoryAdvance();else{for(let i=0;i<+$('speed').value*5;i++)step(.01);draw()}}},50)
 

@@ -79,7 +79,8 @@ class Rig{
    const prev=this.p,prevFree=this.free,oldRelief=this.qr>0;
    const target=this.auto&&this.pump?Math.min(c.rv,c.cutoff):c.rv;
    // Closed SV1: exact volume balance. Open SV1: implicit discharge via monotone inversion.
-   const vin=this.vol+this.qb*h/.06;
+   const delivered=this.qb;
+   const vin=this.vol+delivered*h/.06;
    if(this.open&&vin>0){
     let lo=0,hi=Math.min(c.rv,pressure(vin,c,this.n));
     for(let j=0;j<26;j++){let mid=(lo+hi)/2;if(volume(mid,c,this.n)+c.sv*Math.sqrt(mid)*h/.06<vin)lo=mid;else hi=mid}
@@ -88,6 +89,7 @@ class Rig{
     if(!this.pump&&this.p<1e-6)this.p=0;
    }else this.p=pressure(vin,c,this.n);
    this.p=clamp(this.p,0,target);
+   this.onPower?.((prev+this.p)/2,delivered,h);
    if(this.auto&&this.pump&&this.p>=c.cutoff-1e-7&&c.cutoff<=c.rv){this.pump=false;this.p=c.cutoff;this.note('Corte ilustrativo da bomba · '+fnum(this.p)+' bar')}
    this.vol=volume(this.p,c,this.n);
    if(!this.mayDrive&&this.drive){this.drive=false;this.note('Tração interrompida na simulação')}
